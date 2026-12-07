@@ -128,7 +128,32 @@ th.grp{text-align:center;border-bottom:1px solid var(--line2)}
 /* data */
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
 .card p{font-size:15px;color:var(--ink2)}
-.dl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.dataset-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}
+.dataset-details{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.download-card{padding:clamp(20px,4vw,32px)}
+.download-card h3,.download-dialog h2{font:600 26px/1.2 var(--serif);margin-bottom:10px}
+.download-form{display:grid;gap:16px;margin-top:22px}
+.download-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.download-field{display:grid;gap:5px;font-size:14px;font-weight:600}
+.download-field :is(input,textarea){width:100%;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--sans);padding:10px 12px}
+.download-field :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.download-field :is(input,textarea):focus{outline:2px solid var(--navy);outline-offset:1px}
+.download-field textarea{min-height:86px;resize:vertical}
+.download-form .preview-note{font-size:13px;color:var(--muted);line-height:1.45}
+.download-form .preview-note a{text-decoration:underline;text-underline-offset:2px}
+.download-form .download-error{color:#9a2a24;font-size:14px}
+.download-submit{justify-self:start;min-height:44px}
+.download-submit,.dialog-dismiss{font-family:inherit;cursor:pointer}
+.download-submit:disabled{opacity:.6;cursor:wait}
+.download-dialog{width:min(512px,calc(100% - 28px));max-height:calc(100% - 28px);margin:auto;padding:clamp(20px,4vw,28px);border:1px solid var(--line2);border-radius:12px;color:var(--ink);box-shadow:0 20px 70px rgba(22,25,29,.25);overflow:auto}
+.download-dialog::backdrop{background:rgba(22,25,29,.58)}
+.dialog-heading{display:flex;align-items:start;justify-content:space-between;gap:16px}
+.dialog-dismiss{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:22px;line-height:1;color:var(--ink2)}
+.dialog-dismiss:hover{background:var(--bg2)}
+.download-dialog p{font-size:15px;color:var(--ink2)}
+.download-mirrors{display:grid;gap:10px;margin-top:20px}
+.download-mirrors .btn{justify-content:space-between;min-height:46px}
+.download-dialog .mirror-note{margin-top:14px;font-size:13px;color:var(--muted)}
 pre{font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 88px 16px 18px;overflow-x:auto}
 #bib{white-space:pre-wrap;word-break:break-word}
 pre .k{color:var(--navy);font-weight:500}
@@ -149,7 +174,13 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 
 @media (max-width:960px){
   .nav-links{display:none}
-  .ov,.grid2{grid-template-columns:1fr;gap:36px}
+  .ov,.grid2{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:760px){
+  .dataset-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .download-fields{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:15.5px}
@@ -293,36 +324,57 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
 <section id="data" class="alt">
   <div class="wrap">
     <h2 class="reveal">Data</h2>
-    <div class="grid2" style="margin-top:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-      <div class="card reveal">
-        <h3>Download</h3>
-        <p>The 200-sample preview includes images, radar frames and COCO annotations. The sample index is included in the GitHub repository. The extraction code for Baidu Netdisk is <code>A2AD</code>.</p>
-        <div class="dl">
-          <a class="btn" href="https://drive.google.com/file/d/1oCtjoF5vfH3MsPDNQEOQ84MvRywHSUso/view?usp=sharing">Google Drive</a>
-          <a class="btn" href="https://pan.baidu.com/s/1_P6F3z18gCyuDagdedcM2Q?pwd=A2AD">Baidu Netdisk</a>
-        </div>
-        <p style="margin-top:18px">The full dataset of 271 archives, about 2.50 TB in total, will be released upon acceptance of the paper under the CC BY 4.0 license.</p>
-        <div class="tbl" style="margin-top:18px"><table>
-          <thead><tr><th></th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th></tr></thead>
-          <tbody>
-            <tr><td>Recordings</td><td class="n">68</td><td class="n">15</td><td class="n">26</td></tr>
-            <tr><td>Samples</td><td class="n">61,767</td><td class="n">16,468</td><td class="n">27,059</td></tr>
-          </tbody>
-        </table></div>
+    <div class="dataset-grid">
+      <div class="card download-card">
+        <h3>Download the sample dataset</h3>
+        <p>Fill in the registration form to see the download links for the 200-sample preview.</p>
+        <form class="download-form" id="download-registration" method="dialog" aria-describedby="download-privacy" autocomplete="off">
+          <div class="download-fields">
+            <label class="download-field">Full name
+              <input name="fullName" required pattern=".*\S.*" maxlength="120" placeholder="Your full name">
+            </label>
+            <label class="download-field">Affiliation
+              <input name="affiliation" required pattern=".*\S.*" maxlength="160" placeholder="Institution name">
+            </label>
+          </div>
+          <label class="download-field">Email address
+            <input name="email" type="email" required maxlength="254">
+          </label>
+          <label class="download-field">Intended use
+            <textarea name="purpose" rows="3" required maxlength="1000" placeholder="Briefly describe how you plan to use the data."></textarea>
+          </label>
+          <p class="preview-note" id="download-privacy">The A2A-UAV team stores your registration in a private GitHub repository to track dataset use. For questions about your record, contact <a href="mailto:fuhuizhou@ieee.org">fuhuizhou@ieee.org</a>.</p>
+          <p class="download-error" id="download-error" role="alert" hidden></p>
+          <button class="btn pri download-submit" type="submit"><span id="download-submit-label">Submit and view links</span><span aria-hidden="true">→</span></button>
+        </form>
       </div>
-      <div class="card reveal">
-        <h3>Reading the data</h3>
-        <p>Each full-release sample directory <code>images/&lt;split&gt;/&lt;sample_id&gt;/</code> contains the files below, and the readers below are provided in the <a href="https://github.com/lht-research/A2A-UAV" style="border-bottom:1px solid var(--line2)">code repository</a>.</p>
-        <div class="tbl files" style="margin-top:14px"><table>
-          <tbody>
-            <tr><td>RGB</td><td>rgb.png</td></tr>
-            <tr><td>Panorama</td><td>panorama_lr.png</td></tr>
-            <tr><td>Thermal</td><td>thermal.png</td></tr>
-            <tr><td>RF</td><td>spectrum_tf.png</td></tr>
-            <tr><td>Radar</td><td>radar/frame_NNN.csv</td></tr>
-            <tr><td>Metadata</td><td>metadata.json</td></tr>
-          </tbody>
-        </table></div>
+      <div class="dataset-details">
+        <div class="card">
+          <h3>Dataset availability</h3>
+          <p>The 200-sample preview includes images, radar frames and COCO annotations. The sample index is in the code repository.</p>
+          <p style="margin-top:12px">The full dataset of 271 archives, about 2.50 TB in total, will be released upon acceptance of the paper under the CC BY 4.0 license.</p>
+          <div class="tbl" style="margin-top:14px"><table aria-label="Full dataset splits">
+            <thead><tr><th></th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th></tr></thead>
+            <tbody>
+              <tr><td>Recordings</td><td class="n">68</td><td class="n">15</td><td class="n">26</td></tr>
+              <tr><td>Samples</td><td class="n">61,767</td><td class="n">16,468</td><td class="n">27,059</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h3>Reading the data</h3>
+          <p>Each full-release sample directory <code>images/&lt;split&gt;/&lt;sample_id&gt;/</code> contains the files below, and the readers below are provided in the <a href="https://github.com/lht-research/A2A-UAV" style="border-bottom:1px solid var(--line2)">code repository</a>.</p>
+          <div class="tbl files" style="margin-top:14px"><table>
+            <tbody>
+              <tr><td>RGB</td><td>rgb.png</td></tr>
+              <tr><td>Panorama</td><td>panorama_lr.png</td></tr>
+              <tr><td>Thermal</td><td>thermal.png</td></tr>
+              <tr><td>RF</td><td>spectrum_tf.png</td></tr>
+              <tr><td>Radar</td><td>radar/frame_NNN.csv</td></tr>
+              <tr><td>Metadata</td><td>metadata.json</td></tr>
+            </tbody>
+          </table></div>
+        </div>
       </div>
     </div>
     <div class="codebox reveal" style="margin-top:24px">
@@ -339,6 +391,19 @@ radar    = read_radar(sample_dir, meta)</pre>
         </div>
   </div>
 </section>
+
+<dialog class="download-dialog" id="download-links" aria-labelledby="download-links-title" aria-describedby="download-links-description">
+  <div class="dialog-heading">
+    <h2 id="download-links-title">Your download links</h2>
+    <form method="dialog"><button class="dialog-dismiss" aria-label="Close download links" autofocus>×</button></form>
+  </div>
+  <p id="download-links-description">Download the same 200-sample archive from either mirror.</p>
+  <div class="download-mirrors">
+    <a class="btn pri" id="google-download" target="_blank" rel="noopener noreferrer">Google Drive <span aria-hidden="true">↗</span></a>
+    <a class="btn" id="baidu-download" target="_blank" rel="noopener noreferrer">Baidu Netdisk <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="mirror-note">Baidu Netdisk extraction code <code>A2AD</code></p>
+</dialog>
 
 <section id="citation">
   <div class="wrap">
@@ -367,7 +432,89 @@ radar    = read_radar(sample_dir, meta)</pre>
 
 <div class="lb" id="lb"><img alt=""></div>
 
+<script src="registration-config.js"></script>
 <script>
+(function(){
+  const form = document.getElementById('download-registration');
+  const links = document.getElementById('download-links');
+  const submit = form.querySelector('[type="submit"]');
+  const submitLabel = document.getElementById('download-submit-label');
+  const errorMessage = document.getElementById('download-error');
+  const email = form.elements.namedItem('email');
+  const purpose = form.elements.namedItem('purpose');
+  const domainEnding = /\.(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i;
+  const placeholderDomain = /(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/i;
+  let previousSubmission;
+  if (window.a2aRegistrationPreview) {
+    document.getElementById('download-privacy').textContent = 'Local preview. Use test details. Records are saved on this computer.';
+  }
+
+  email.addEventListener('input', function(){
+    email.setCustomValidity('');
+  });
+  purpose.addEventListener('input', function(){
+    purpose.setCustomValidity('');
+  });
+  form.addEventListener('submit', async function(event){
+    event.preventDefault();
+    if (submit.disabled) return;
+    errorMessage.hidden = true;
+    errorMessage.textContent = '';
+    const domain = email.value.slice(email.value.lastIndexOf('@') + 1);
+    if (!domainEnding.test(domain) || placeholderDomain.test(domain)) {
+      email.setCustomValidity('Enter an email address with a complete domain. Use your own email address.');
+      email.reportValidity();
+      return;
+    }
+    if (!purpose.value.trim()) {
+      purpose.setCustomValidity('Please describe your intended use.');
+      purpose.reportValidity();
+      return;
+    }
+    const endpoint = window.a2aRegistrationEndpoint;
+    if (!endpoint) {
+      errorMessage.textContent = 'Registration is temporarily unavailable. Please try again later.';
+      errorMessage.hidden = false;
+      return;
+    }
+
+    const values = Object.fromEntries(Array.from(new FormData(form), ([name, value]) => [name, value.trim()]));
+    const signature = JSON.stringify(values);
+    if (previousSubmission?.signature !== signature) {
+      previousSubmission = { signature, id: crypto.randomUUID() };
+    }
+    submit.disabled = true;
+    submitLabel.textContent = 'Saving registration…';
+    let savedLinks;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: previousSubmission.id, ...values }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (response.ok && result.downloads) savedLinks = result.downloads;
+      else if (response.status === 400 || response.status === 409) errorMessage.textContent = result.error;
+    } catch {
+      savedLinks = undefined;
+    } finally {
+      submit.disabled = false;
+      submitLabel.textContent = 'Submit and view links';
+    }
+    if (!savedLinks) {
+      errorMessage.textContent ||= 'Registration could not be confirmed. Please try again.';
+      errorMessage.hidden = false;
+      return;
+    }
+    document.getElementById('google-download').href = savedLinks.google;
+    document.getElementById('baidu-download').href = savedLinks.baidu;
+    form.reset();
+    previousSubmission = undefined;
+    submit.focus();
+    links.showModal();
+  });
+})();
+
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
