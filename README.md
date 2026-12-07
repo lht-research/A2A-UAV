@@ -14,10 +14,7 @@ A2A-UAV provides time-aligned RGB, panoramic, thermal infrared, RF time–freque
 
 ## Download
 
-A 200-sample preview subset (`A2A-UAV_preview.tar.gz`) is available from either mirror.
-
-- [Google Drive](https://drive.google.com/file/d/1oCtjoF5vfH3MsPDNQEOQ84MvRywHSUso/view?usp=sharing)
-- [Baidu Netdisk](https://pan.baidu.com/s/1_P6F3z18gCyuDagdedcM2Q?pwd=A2AD) (extraction code `A2AD`)
+Register on the [A2A-UAV data page](https://lht-research.github.io/A2A-UAV/#data) to download the 200-sample preview (`A2A-UAV_preview.tar.gz`).
 
 The full dataset will be released upon acceptance of the paper. It comprises 271 independently extractable `.tar.gz` archives with a total size of approximately 2.50 TB. Extract all archives into the same directory to obtain `UAV_full_dataset_release/`. Image archives follow `A2A-UAV_images_<split>_<part>.tar.gz`; `A2A-UAV_metadata.tar.gz` contains the annotations and indexes.
 

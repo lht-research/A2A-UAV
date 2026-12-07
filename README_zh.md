@@ -14,10 +14,7 @@ A2A-UAV 通过无人机搭载的感知平台，在操场、公园和花园的昼
 
 ## 下载
 
-200 样本预览包 `A2A-UAV_preview.tar.gz` 可通过以下任一入口下载。
-
-- [Google Drive](https://drive.google.com/file/d/1oCtjoF5vfH3MsPDNQEOQ84MvRywHSUso/view?usp=sharing)
-- [百度网盘](https://pan.baidu.com/s/1_P6F3z18gCyuDagdedcM2Q?pwd=A2AD)（提取码 `A2AD`）
+请在[项目主页的数据区块](https://lht-research.github.io/A2A-UAV/#data)填写登记表，提交后即可下载 200 样本预览包 `A2A-UAV_preview.tar.gz`。
 
 完整数据集将在论文录用后公开，共包含 271 个可独立解压的 `.tar.gz` 归档，总大小约 2.50 TB。将全部归档解压到同一目录，即可得到 `UAV_full_dataset_release/`。图像归档采用 `A2A-UAV_images_<split>_<part>.tar.gz` 命名，`A2A-UAV_metadata.tar.gz` 包含标注和索引。
 
