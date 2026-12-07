@@ -140,7 +140,6 @@ th.grp{text-align:center;border-bottom:1px solid var(--line2)}
 .download-field :is(input,textarea):focus{outline:2px solid var(--navy);outline-offset:1px}
 .download-field textarea{min-height:86px;resize:vertical}
 .download-form .preview-note{font-size:13px;color:var(--muted);line-height:1.45}
-.download-form .preview-note a{text-decoration:underline;text-underline-offset:2px}
 .download-form .download-error{color:#9a2a24;font-size:14px}
 .download-submit{justify-self:start;min-height:44px}
 .download-submit,.dialog-dismiss{font-family:inherit;cursor:pointer}
@@ -328,7 +327,7 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
       <div class="card download-card">
         <h3>Download the sample dataset</h3>
         <p>Fill in the registration form to see the download links for the 200-sample preview.</p>
-        <form class="download-form" id="download-registration" method="dialog" aria-describedby="download-privacy" autocomplete="off">
+        <form class="download-form" id="download-registration" method="dialog" autocomplete="off">
           <div class="download-fields">
             <label class="download-field">Full name
               <input name="fullName" required pattern=".*\S.*" maxlength="120" placeholder="Your full name">
@@ -343,7 +342,6 @@ footer a{color:var(--ink2);border-bottom:1px solid var(--line2)}
           <label class="download-field">Intended use
             <textarea name="purpose" rows="3" required maxlength="1000" placeholder="Briefly describe how you plan to use the data."></textarea>
           </label>
-          <p class="preview-note" id="download-privacy">The A2A-UAV team stores your registration in a private GitHub repository to track dataset use. For questions about your record, contact <a href="mailto:fuhuizhou@ieee.org">fuhuizhou@ieee.org</a>.</p>
           <p class="download-error" id="download-error" role="alert" hidden></p>
           <button class="btn pri download-submit" type="submit"><span id="download-submit-label">Submit and view links</span><span aria-hidden="true">→</span></button>
         </form>
@@ -446,7 +444,10 @@ radar    = read_radar(sample_dir, meta)</pre>
   const placeholderDomain = /(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/i;
   let previousSubmission;
   if (window.a2aRegistrationPreview) {
-    document.getElementById('download-privacy').textContent = 'Local preview. Use test details. Records are saved on this computer.';
+    const previewNote = document.createElement('p');
+    previewNote.className = 'preview-note';
+    previewNote.textContent = 'Local preview. Use test details. Records are saved on this computer.';
+    errorMessage.before(previewNote);
   }
 
   email.addEventListener('input', function(){
